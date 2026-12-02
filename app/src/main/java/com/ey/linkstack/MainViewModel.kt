@@ -36,12 +36,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         selected = emptySet()
     }
 
-    fun setHeaderEnabled(v: Boolean) {
+    fun changeHeaderEnabled(v: Boolean) {
         headerEnabled = v
         prefs.edit().putBoolean("header_enabled", v).apply()
     }
 
-    fun setHeaderText(v: String) {
+    fun changeHeaderText(v: String) {
         headerText = v
         prefs.edit().putString("header_text", v).apply()
     }

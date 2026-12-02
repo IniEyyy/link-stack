@@ -103,7 +103,7 @@ fun LinkStackApp(vm: MainViewModel = viewModel()) {
                 SelectionBar(
                     count = picked.size,
                     headerOn = vm.headerEnabled,
-                    onHeaderChange = { vm.setHeaderEnabled(it) },
+                    onHeaderChange = { vm.changeHeaderEnabled(it) },
                     onCopy = { copyItems(ctx, picked, header) },
                     onShare = { shareItems(ctx, picked, header) },
                     onDelete = { showDelete = true },
@@ -174,7 +174,7 @@ fun LinkStackApp(vm: MainViewModel = viewModel()) {
         HeaderDialog(
             current = vm.headerText,
             onSave = {
-                vm.setHeaderText(it)
+                vm.changeHeaderText(it)
                 showSettings = false
             },
             onDismiss = { showSettings = false },
