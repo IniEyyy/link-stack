@@ -17,11 +17,9 @@ The app works fully offline and declares no internet permission.
 
 ## Install the APK
 
-A debug APK is built by GitHub Actions on every push.
+Download the debug APK from the [latest release](https://github.com/IniEyyy/link-stack/releases/latest) and copy it to your phone. Allow "install unknown apps" for the app you use to open the file.
 
-1. Open the [Actions](https://github.com/IniEyyy/link-stack/actions) tab and pick the latest **Build APK** run.
-2. Download the **LinkStack-debug-apk** artifact and unzip it.
-3. Copy `app-debug.apk` to your phone and install it. Allow "install unknown apps" for the app you use to open the file.
+To try the latest main branch before a release, open the [Actions](https://github.com/IniEyyy/link-stack/actions) tab, pick the latest successful **Build APK** run, and download the **LinkStack-debug-apk** artifact.
 
 The app requires Android 8.0 (API 26) or newer.
 
@@ -66,7 +64,9 @@ app/src/main/java/com/ey/linkstack/
   Actions.kt                Build list text, copy and share intents
   Item.kt                   Item model: LINK, TEXT, MEDIA
   Theme.kt                  Material 3 theme
-.github/workflows/build.yml Builds the debug APK and uploads it as an artifact
+.github/workflows/build.yml   Builds the debug APK on every push and uploads it as an artifact
+.github/workflows/release.yml Builds the debug APK on v* tags and attaches it to a GitHub Release
+LICENSE                       MIT license
 ```
 
 ## Tech stack
@@ -81,3 +81,7 @@ app/src/main/java/com/ey/linkstack/
 
 - Only a debug APK is provided. There is no Play Store release.
 - The app does not fetch page titles or link previews, since it has no network access.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
